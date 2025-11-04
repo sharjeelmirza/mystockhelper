@@ -1,0 +1,18 @@
+{
+    "interval": "60min",
+    "timezone": "Qatar",
+    "stocks": [
+        "NUAI",
+        "AAPL",
+        "DFLI",
+        "INDI",
+        "SOL",
+        "SOL CRYPTO",
+        "SOL-USD"
+    ],
+    "lookback": "3",
+    "av_api": "4REPKL6QFSGSUPEO",
+    "ib_host": "127.0.0.1",
+    "ib_port": 7497,
+    "ib_client": 1
+}

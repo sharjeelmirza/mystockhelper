@@ -1,0 +1,11 @@
+/* style.css - External styling for portfolio_viewer.py */
+:root {
+  /* color tokens */
+  --background: #f8f9fa;
+  --foreground: #212529;
+  --field-background: #ffffff;
+  --row-height: 28px;
+
+  --tag-even-background: #e6f3ff;
+  --tag-odd-background: #ffffff;
+}
