@@ -1,42 +1,49 @@
-# launcher.py
-# Central launcher — opens your existing apps
+# app.py
+# Clean Dashboard – Uses create_portfolio_tab()
 import tkinter as tk
-from tkinter import ttk, messagebox
-import subprocess
-import sys
-from pathlib import Path
+from tkinter import ttk
 
-# List of your apps
-APPS = [
-    {"title": "Position Calculator", "file": "calculator.py"},
-    {"title": "Read Stock Data",     "file": "readStockData.py"},
-    {"title": "Portfolio Viewer",    "file": "portfolio_viewer.py"}
-    
-]
+# Import the tab wrapper
+from components.portfolio_tab import create_portfolio_tab
+from components.calculator_tab import create_trading_calc_tab
 
-def run_app(script_path):
-    if not Path(script_path).exists():
-        messagebox.showerror("Error", f"File not found:\n{script_path}")
-        return
-    subprocess.Popen([sys.executable, script_path])
+# --------------------------------------------------------------
+# 2. READER TAB
+# --------------------------------------------------------------
+def create_reader_tab(parent):
+    frame = ttk.Frame(parent, padding=20)
+    ttk.Label(frame, text="Stock Reader – Coming Soon", font=("Segoe UI", 14, "bold")).pack(pady=50)
+    ttk.Label(frame, text="This tab will contain stock data reading functionality.", font=("Segoe UI", 10)).pack(pady=10)
+    return frame
 
-# GUI
-root = tk.Tk()
-root.title("Trading Tools")
-root.geometry("380x220")
-root.resizable(False, False)
+# --------------------------------------------------------------
+# 3. MAIN
+# --------------------------------------------------------------
+def main():
+    root = tk.Tk()
+    root.title("Trading Tools Dashboard")
+    root.geometry("1450x720")
+    root.minsize(1200, 600)
 
-ttk.Label(root, text="Select Tool", font=("Segoe UI", 14, "bold")).pack(pady=20)
+    style = ttk.Style()
+    style.theme_use('clam')
 
-for app in APPS:
-    btn = ttk.Button(
-        root,
-        text=app["title"],
-        width=30,
-        command=lambda p=app["file"]: run_app(p)
-    )
-    btn.pack(pady=6)
+    notebook = ttk.Notebook(root)
+    notebook.pack(fill="both", expand=True, padx=10, pady=10)
 
-ttk.Label(root, text="Add new tools in APPS list", font=("Segoe UI", 8)).pack(pady=15)
+    # TAB 1: Portfolio Viewer
+    portfolio_frame = create_portfolio_tab(notebook)
+    notebook.add(portfolio_frame, text="Portfolio Viewer")
 
-root.mainloop()
+    # TAB 2: Calculator
+    calculator_frame = create_trading_calc_tab(notebook)
+    notebook.add(calculator_frame, text="Position Calculator")
+
+    # TAB 3: Reader
+    reader_frame = create_reader_tab(notebook)
+    notebook.add(reader_frame, text="Stock Reader")
+
+    root.mainloop()
+
+if __name__ == "__main__":
+    main()

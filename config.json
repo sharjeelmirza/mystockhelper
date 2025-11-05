@@ -14,5 +14,20 @@
     "av_api": "4REPKL6QFSGSUPEO",
     "ib_host": "127.0.0.1",
     "ib_port": 7497,
-    "ib_client": 1
+    "ib_client": 1,
+    "threshold_normal_pct": 5.0,
+  "threshold_large_pct": 15.0,
+  "row_colors": {
+    "loss_normal":   "#ffcccc",
+    "loss_large":    "#ff8a80",
+    "profit_normal": "#e0e0e0",
+    "profit_large":  "#bdbdbd",
+    "even":          "#e6f3ff",
+    "odd":           "#ffffff"
+  },
+  
+
+  "buying_power_multiplier": 1.0,
+  "auto_refresh_seconds": 30
+    
 }
