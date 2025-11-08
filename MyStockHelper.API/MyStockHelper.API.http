@@ -1,4 +1,4 @@
-@MyStockHelper.API_HostAddress = http://localhost:5080
+@MyStockHelper.API_HostAddress = http://localhost:5036
 
 GET {{MyStockHelper.API_HostAddress}}/weatherforecast/
 Accept: application/json

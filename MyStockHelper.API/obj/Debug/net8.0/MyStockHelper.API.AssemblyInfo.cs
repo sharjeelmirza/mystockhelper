@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MyStockHelper.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21e91a20af284b66b13732c6bb1a72cd179c0a49")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+496596ec250a1964c70df3ccd2ff5e0adc16fad4")]
 [assembly: System.Reflection.AssemblyProductAttribute("MyStockHelper.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MyStockHelper.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
