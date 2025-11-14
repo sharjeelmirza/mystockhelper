@@ -1,8 +1,21 @@
-import React, { useState } from 'react';
-import { FluentProvider, webLightTheme } from '@fluentui/react-components';
-import { TabList, Tab, SelectTabEvent, SelectTabData } from '@fluentui/react-components';
-import { makeStyles, tokens } from '@fluentui/react-components';
-import CalculatorTabs from './components/Calculator/CalculatorTabs';
+import React, { useState, Suspense, lazy } from 'react';
+import {
+  FluentProvider,
+  webLightTheme,
+  TabList,
+  Tab,
+  SelectTabEvent,
+  SelectTabData,
+  makeStyles,
+  tokens,
+  Spinner,
+} from '@fluentui/react-components';
+
+// Lazy-load heavy components
+const CalculatorTabs = lazy(() => import('./components/Calculator/CalculatorTabs'));
+const PortfolioTab = lazy(() => import('./components/Portfolio/PortfolioTab'));
+const ReaderTab = lazy(() => import('./components/Reader/ReaderTab'));
+
 
 const useStyles = makeStyles({
   app: {
@@ -11,6 +24,12 @@ const useStyles = makeStyles({
   },
   content: {
     padding: tokens.spacingVerticalXXL,
+  },
+  loading: {
+    display: 'flex',
+    justifyContent: 'center',
+    alignItems: 'center',
+    padding: '48px',
   },
 });
 
@@ -32,17 +51,17 @@ function App() {
         </TabList>
 
         <div className={styles.content}>
-          {value === 'portfolio' && (
-            <div style={{ textAlign: 'center', padding: '48px' }}>
-              Portfolio Viewer - Coming Soon
-            </div>
-          )}
-          {value === 'calculator' && <CalculatorTabs />}
-          {value === 'reader' && (
-            <div style={{ textAlign: 'center', padding: '48px' }}>
-              Stock Reader - Coming Soon
-            </div>
-          )}
+          <Suspense
+            fallback={
+              <div className={styles.loading}>
+                <Spinner size="large" label="Loading..." />
+              </div>
+            }
+          >
+            {value === 'portfolio' && <PortfolioTab />}
+            {value === 'calculator' && <CalculatorTabs />}
+            {value === 'reader' && <ReaderTab />}
+          </Suspense>
         </div>
       </div>
     </FluentProvider>

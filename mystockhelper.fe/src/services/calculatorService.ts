@@ -37,4 +37,12 @@ export const calculatorService = {
     const response = await api.post<LossRecoveryResponse>('/calculator/lossrecovery', request);
     return response.data;
   },
+  async fetchStockData(req: any): Promise<any> {
+    // Mock or call backend
+    throw new Error('Implement fetchStockData in backend');
+  },
+  async exportToExcel(data: any): Promise<void> {
+    // Trigger file download
+    console.log('Export:', data);
+  },
 };
